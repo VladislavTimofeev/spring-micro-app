@@ -3,6 +3,7 @@ package com.vlad.userservice.exception;
 import com.vlad.userservice.dto.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -40,7 +41,7 @@ public class GlobalExceptionHandler {
                 .getAllErrors()
                 .stream()
                 .findFirst()
-                .map(err -> err.getDefaultMessage())
+                .map(DefaultMessageSourceResolvable::getDefaultMessage)
                 .orElse("Validation error");
 
         log.info("Validation error at path={} message={}", request.getRequestURI(), errorMessage);
