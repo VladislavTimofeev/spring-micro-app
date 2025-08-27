@@ -34,8 +34,9 @@ public class AuthServiceImpl implements AuthService {
         );
         String token = jwtTokenProvider.generateToken(authentication.getName());
         long expiresIn = jwtTokenProvider.getJwtProperties().getExpiration();
+        String refreshToken = jwtTokenProvider.generateRefreshToken(authentication.getName());
 
-        return AuthResponse.withToken(token, expiresIn);
+        return AuthResponse.withToken(token, expiresIn, refreshToken);
     }
 
     @Override

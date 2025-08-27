@@ -2,9 +2,9 @@ spring:
   application:
     name: user-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/user_service
-    username: postgres
-    password: postgres
+#    url: jdbc:postgresql://localhost:5432/user_service
+#    username: postgres
+#    password: postgres
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -22,5 +22,5 @@ spring:
       dispatcher-types: request
 app:
   jwt:
-    secret: "thisIsMysecregtfrdesww233eggtffeeddgkjjhhtdhttebd54ndhdhfhhhshs8877465sbbdd"
-    expiration: 3600000
+#    secret: "thisIsMysecregtfrdesww233eggtffeeddgkjjhhtdhttebd54ndhdhfhhhshs8877465sbbdd"
+#    expiration: 3600000

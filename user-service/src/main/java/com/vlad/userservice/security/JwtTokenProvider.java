@@ -33,6 +33,17 @@ public class JwtTokenProvider {
                 .compact();
     }
 
+    public String generateRefreshToken(String username) {
+        Date now = new Date();
+        Date expiration = new Date(now.getTime() + 1000L * 60 * 60 * 24 * 7);
+        return Jwts.builder()
+                .setSubject(username)
+                .setIssuedAt(now)
+                .setExpiration(expiration)
+                .signWith(secretKey, SignatureAlgorithm.HS256)
+                .compact();
+    }
+
     public String getUsernameFromToken(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(secretKey)
